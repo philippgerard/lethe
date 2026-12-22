@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Refresh the pinned container base images to pick up the APT fix for
+  CVE-2026-109518 and later Debian security updates. The default generated
+  image moves from Debian 12 to Debian 13, matching the repository
+  Containerfile and the glibc that release binaries need. Existing containers
+  keep their old base until `lethe container up --rebuild`, which recreates the
+  container; packages installed inside it must be reinstalled.
+
+- Update Rustix to 1.1.7 in all three dependency lockfiles
+  (GHSA-2q8x-hw2c-gjj5, GHSA-86qc-xh4f-cmm7, GHSA-f5c4-f93f-qm56).
+
 - Update Quinn protocol and UDP dependencies to address RUSTSEC-2026-0523,
   RUSTSEC-2026-0524, and RUSTSEC-2026-0538 in all three dependency lockfiles.
 

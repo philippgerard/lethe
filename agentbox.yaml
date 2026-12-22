@@ -22,12 +22,12 @@ tasks:
 
       if [ ! -x "$HOME/.cargo/bin/rustup" ]; then
         curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | \
-          sh -s -- -y --profile minimal --default-toolchain 1.96.0
+          sh -s -- -y --profile minimal --default-toolchain 1.100.1
       fi
 
       . "$HOME/.cargo/env"
-      rustup toolchain install 1.96.0 --profile minimal --component rustfmt
-      rustup default 1.96.0
+      rustup toolchain install 1.100.1 --profile minimal --component rustfmt
+      rustup default 1.100.1
       rustc --version
       mold --version
     run_once: true

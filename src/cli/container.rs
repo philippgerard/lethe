@@ -31,8 +31,10 @@ use crate::cli::util::{confirm, prompt_line};
 const CONTAINER_NAME: &str = "lethe";
 const IMAGE: &str = "lethe:latest";
 const CONTAINER_HOME: &str = "/root/.lethe";
+// Keep in step with the runtime stage of the repository Containerfile. Release
+// binaries need the glibc shipped in Debian 13 or newer.
 const GENERATED_RUNTIME_BASE: &str =
-    "debian:bookworm-slim@sha256:7b140f374b289a7c2befc338f42ebe6441b7ea838a042bbd5acbfca6ec875818";
+    "debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979";
 const MAX_RELEASE_ARCHIVE_BYTES: u64 = 512 * 1024 * 1024;
 
 // =============================================================================
