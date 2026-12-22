@@ -87,7 +87,7 @@ optional = true
 default-features = false
 
 [dependencies.zstd]
-version = "0.14.3"
+version = "0.14.5"
 optional = true
 default-features = false
 

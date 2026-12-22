@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Install the pinned mold linker into MOLD_PREFIX (default /usr/local) after
+# checking the archive against its recorded SHA-256. The linker writes the
+# release binaries, so it must never be unpacked unverified.
+
+set -euo pipefail
+
+VERSION=2.42.1
+arch="${1:?usage: install-mold x86_64|aarch64}"
+prefix="${MOLD_PREFIX:-/usr/local}"
+sudo=(sudo)
+[ -z "${MOLD_PREFIX:-}" ] || sudo=()
+
+case "$arch" in
+    x86_64) sha256=6ff270c9bf07d2bec5c98aa324eb7c4daf6a1a4d815c05ff1708049616047855 ;;
+    aarch64) sha256=16b025652d3d7456689e6025a77e1903bb2a15e7630877c26cc133f5df95b9c6 ;;
+    *)
+        printf 'install-mold: unsupported architecture: %s\n' "$arch" >&2
+        exit 1
+        ;;
+esac
+
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+archive="$work/mold.tar.gz"
+curl -fsSL "https://github.com/rui314/mold/releases/download/v$VERSION/mold-$VERSION-$arch-linux.tar.gz" -o "$archive"
+printf '%s  %s\n' "$sha256" "$archive" | sha256sum -c -
+"${sudo[@]}" tar -xzf "$archive" --strip-components=1 -C "$prefix"
