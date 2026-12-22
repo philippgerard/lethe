@@ -35,7 +35,7 @@ jobs:
           components: rustfmt
 
       - name: Install mold
-        run: curl -fsSL https://github.com/rui314/mold/releases/download/v2.42.1/mold-2.42.1-x86_64-linux.tar.gz | sudo tar -xz --strip-components=1 -C /usr/local
+        run: scripts/install-mold x86_64
 
       - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
@@ -57,7 +57,7 @@ jobs:
       - name: Check release scripts
         run: >-
           bash -n install.sh update.sh scripts/package-release
-          scripts/test-binary-attestation scripts/test-release-security
+          scripts/install-mold scripts/test-binary-attestation scripts/test-release-security
           scripts/tests/security-policy-regression.sh
 
       - name: Test release security policy
@@ -104,11 +104,11 @@ jobs:
           - name: linux-x86_64
             runner: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
-            deps: curl -fsSL https://github.com/rui314/mold/releases/download/v2.42.1/mold-2.42.1-x86_64-linux.tar.gz | sudo tar -xz --strip-components=1 -C /usr/local
+            deps: scripts/install-mold x86_64
           - name: linux-aarch64
             runner: ubuntu-24.04-arm
             target: aarch64-unknown-linux-gnu
-            deps: curl -fsSL https://github.com/rui314/mold/releases/download/v2.42.1/mold-2.42.1-aarch64-linux.tar.gz | sudo tar -xz --strip-components=1 -C /usr/local
+            deps: scripts/install-mold aarch64
           - name: macos-aarch64
             runner: macos-15
             target: aarch64-apple-darwin

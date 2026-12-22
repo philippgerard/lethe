@@ -173,7 +173,7 @@ version = "0.8.15"
 features = ["xxh3"]
 
 [dependencies.zstd]
-version = "0.14.3"
+version = "0.14.5"
 optional = true
 
 [dev-dependencies.arrow-ord]

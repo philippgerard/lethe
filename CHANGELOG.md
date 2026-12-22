@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Harden the legacy migrator against corrupt or untrusted LanceDB files:
+  update bundled Zstandard to 1.6.0 for CVE-2026-124851 and backport the
+  bounds checks from lance-encoding 6.1.0. Damaged tables now fail with an
+  error instead of reading outside their buffers.
+
+- Update mio to 1.2.6 and h2 to 0.4.21 for denial-of-service fixes, and
+  chrono to 0.4.46. Update portable-pty to 0.9, which drops the unmaintained
+  serial and pin-utils crates from the main lockfile.
+
+- Verify the SHA-256 of the mold linker before release builds unpack it.
+
 - Refresh the pinned container base images to pick up the APT fix for
   CVE-2026-109518 and later Debian security updates. The default generated
   image moves from Debian 12 to Debian 13, matching the repository
