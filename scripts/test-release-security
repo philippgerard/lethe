@@ -93,9 +93,12 @@ grep -Fq 'run: bash scripts/test-binary-attestation' "$ROOT_DIR/.github/workflow
 grep -Fq 'run: bash scripts/tests/security-policy-regression.sh' "$ROOT_DIR/.github/workflows/release.yml" \
     || fail 'release workflow does not run shell security policy regressions'
 
-grep -Eq '^FROM rust:1\.96-slim@sha256:[0-9a-f]{64} AS builder$' "$ROOT_DIR/Containerfile" \
+grep -Eq '^FROM rust:1\.100-slim@sha256:[0-9a-f]{64} AS builder$' "$ROOT_DIR/Containerfile" \
     || fail 'builder image is not pinned to an immutable digest'
 grep -Eq '^FROM debian:trixie-slim@sha256:[0-9a-f]{64}$' "$ROOT_DIR/Containerfile" \
     || fail 'runtime image is not pinned to an immutable digest'
+runtime_base="$(sed -n 's/^FROM \(debian:trixie-slim@sha256:[0-9a-f]\{64\}\)$/\1/p' "$ROOT_DIR/Containerfile")"
+grep -Fq "\"$runtime_base\";" "$ROOT_DIR/src/cli/container.rs" \
+    || fail 'generated runtime image does not match the Containerfile runtime image'
 
 printf 'release security regressions passed\n'
